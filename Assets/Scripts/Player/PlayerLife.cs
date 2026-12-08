@@ -5,10 +5,10 @@ using UnityEngine.UI;
 public class PlayerLife : LifeManager
 {
     public List<Image> lifeSprites;
+    public GameObject respawnPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        maxLife = 5;
         currentLife = maxLife;
 
         DrawLifeSprites();
@@ -17,7 +17,14 @@ public class PlayerLife : LifeManager
     // Update is called once per frame
     void Update()
     {
-        if (currentLife <= 0) Destroy(gameObject);
+        if (currentLife <= 0)
+        {
+            transform.position = respawnPoint.transform.position;
+
+            currentLife = maxLife;
+
+            DrawLifeSprites();
+        }
     }
 
     public void DrawLifeSprites()
