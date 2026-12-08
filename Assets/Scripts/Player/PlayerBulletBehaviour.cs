@@ -26,5 +26,10 @@ public class BulletBehaviour : MonoBehaviour
         {
             other.GetComponent<EnemyLife>().TakeDmg(bulletDmg);
         }
+
+        if (other != null && other.CompareTag("Breakable"))
+        {
+            other.GetComponent<BreakableBehaviour>().DropItem();
+        }
     }
 }
