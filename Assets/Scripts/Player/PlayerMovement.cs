@@ -7,8 +7,9 @@ public class PlayerMovement : MonoBehaviour
     public float rayLength = 0.5f;
     public float rayOriginOffset;
     public bool isGrounded;
+    public bool isJumping;
     private Rigidbody rb;
-    private Vector3 dir;
+    private Vector3 moveDir;
     private Vector3 rayOriginPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,28 +23,29 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         isGrounded = Physics.Raycast(transform.position + rayOriginPos, -transform.up, rayLength);
-        // Raycast hit control
-        if (isGrounded)
+
+        Debug.DrawRay(transform.position + rayOriginPos, -transform.up * rayLength, Color.green);
+
+        Vector2 moveInput = IS_Manager.instance.inputs.Player.Move.ReadValue<Vector2>();
+        Vector3 rawDir = new Vector3(moveInput.x, 0f, moveInput.y);
+
+        moveDir = transform.TransformDirection(rawDir);
+
+        if (isGrounded && IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame())
         {
-            Debug.DrawRay(transform.position + rayOriginPos, -transform.up * rayLength, Color.green);
-
-            dir = IS_Manager.instance.inputs.Player.Move.ReadValue<Vector2>();
-            dir.z = dir.y;
-            dir.y = 0;
-
-            dir = transform.TransformDirection(dir);
-
-
-            if (IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame())
-            {
-                rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
-            }
+            isJumping = true;
         }
-        else
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 currentVelocity = moveDir * speed;
+        rb.linearVelocity = new Vector3(currentVelocity.x, rb.linearVelocity.y, currentVelocity.z);
+
+        if (isJumping)
         {
-            Debug.DrawRay(transform.position + new Vector3(0, rayOriginOffset, 0), -transform.up * rayLength, Color.red);
+            rb.AddForce(transform.up * jumpForce, ForceMode.Impulse);
+            isJumping = false;
         }
-
-        transform.position += dir * speed * Time.deltaTime;
     }
 }
