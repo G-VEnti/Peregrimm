@@ -16,7 +16,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (IS_Manager.instance.inputs.Player.Attack.WasPressedThisFrame())
         {
-            Instantiate(bullet, transform.position, bullet.transform.rotation);
+            Instantiate(bullet, transform.position, transform.rotation);
         }
     }
 }

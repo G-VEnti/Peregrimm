@@ -26,14 +26,17 @@ public class PlayerMovement : MonoBehaviour
 
         Debug.DrawRay(transform.position + rayOriginPos, -transform.up * rayLength, Color.green);
 
-        Vector2 moveInput = IS_Manager.instance.inputs.Player.Move.ReadValue<Vector2>();
-        Vector3 rawDir = new Vector3(moveInput.x, 0f, moveInput.y);
-
-        moveDir = transform.TransformDirection(rawDir);
-
-        if (isGrounded && IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame())
+        if (isGrounded)
         {
-            isJumping = true;
+            Vector2 moveInput = IS_Manager.instance.inputs.Player.Move.ReadValue<Vector2>();
+            Vector3 rawDir = new Vector3(moveInput.x, 0f, moveInput.y);
+
+            moveDir = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f) * rawDir;
+
+            if (IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame())
+            {
+                isJumping = true;
+            }
         }
     }
 

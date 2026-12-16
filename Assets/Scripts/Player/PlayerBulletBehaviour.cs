@@ -10,7 +10,9 @@ public class BulletBehaviour : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rgbBullet.AddForce(transform.up * thrust, ForceMode.Impulse);
+        rgbBullet = gameObject.GetComponent<Rigidbody>();
+        rgbBullet.AddForce(transform.forward * thrust, ForceMode.Impulse);
+
         Destroy(gameObject, despawnTime);
     }
 
@@ -25,11 +27,13 @@ public class BulletBehaviour : MonoBehaviour
         if (other != null && other.CompareTag("Enemy"))
         {
             other.GetComponent<EnemyLife>().TakeDmg(bulletDmg);
+            Destroy(gameObject);
         }
 
         if (other != null && other.CompareTag("Breakable"))
         {
             other.GetComponent<BreakableBehaviour>().DropItem();
+            Destroy(gameObject);
         }
     }
 }
