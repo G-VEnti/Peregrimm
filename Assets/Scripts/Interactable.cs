@@ -3,12 +3,12 @@ using UnityEngine.InputSystem;
 
 public class Interactable : MonoBehaviour
 {
-    public GameObject keySign;
+    public GameObject keySignCanvas;
     public bool playerNearby = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        keySign.SetActive(false);
+        keySignCanvas.SetActive(false);
     }
 
     void OnTriggerEnter(Collider other)
@@ -16,7 +16,7 @@ public class Interactable : MonoBehaviour
         if (other != null && other.CompareTag("Player"))
         {
             playerNearby = true;
-            keySign.SetActive(playerNearby);
+            keySignCanvas.SetActive(playerNearby);
         }
     }
 
@@ -25,7 +25,7 @@ public class Interactable : MonoBehaviour
         if (other != null && other.CompareTag("Player"))
         {
             playerNearby = false;
-            keySign.SetActive(playerNearby);
+            keySignCanvas.SetActive(playerNearby);
         }
     }
 }
