@@ -6,7 +6,11 @@ public class SingletonClass<T> : MonoBehaviour where T : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        if (instance == null) instance = this as T;
+        if (instance == null) 
+        {
+            instance = this as T;
+            DontDestroyOnLoad(gameObject);
+        }
         else Destroy(gameObject);
     }
 }
