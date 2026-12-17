@@ -2998,6 +2998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b81028d505fecc443a25fc20e2852ddb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  lookAtMouse: {fileID: 1957545833}
   bullet: {fileID: 1115232597304587899, guid: 34daba37b9138b444966f9769c71148f, type: 3}
 --- !u!1001 &1312060039
 PrefabInstance:
@@ -3724,10 +3725,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 824261211}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d784f158a1ae4cc479d60ad6fba505dd, type: 3}
+  m_Script: {fileID: 11500000, guid: c0a3f8498de639d4f84b0881d2ea8487, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HRotation
-  hRotSpeed: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LookAtMouse
+  cam: {fileID: 330585545}
+  dir: {x: 0, y: 0, z: 0}
+  shootingPoint: {fileID: 1308166418}
 --- !u!1001 &2032438851
 PrefabInstance:
   m_ObjectHideFlags: 0
