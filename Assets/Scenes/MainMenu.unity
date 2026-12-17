@@ -1929,6 +1929,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 593044795442677073, guid: 43787f7d0221ad84b82c3515255db46f, type: 3}
+      propertyPath: m_Volume
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 1594279706425606510, guid: 43787f7d0221ad84b82c3515255db46f, type: 3}
       propertyPath: m_Name
       value: Managers
@@ -2254,10 +2258,6 @@ PrefabInstance:
     - target: {fileID: 4572505342211229103, guid: e854b65b2d6085349b407338f3c5feb9, type: 3}
       propertyPath: m_Name
       value: Manual_Canvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 7019370195021664127, guid: e854b65b2d6085349b407338f3c5feb9, type: 3}
-      propertyPath: m_SortingOrder
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7858674248864136969, guid: e854b65b2d6085349b407338f3c5feb9, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

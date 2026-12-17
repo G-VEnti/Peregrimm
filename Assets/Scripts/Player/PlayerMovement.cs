@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     public float rayOriginOffset;
     public bool isGrounded;
     public bool isJumping;
+    public bool jumpUnlocked = false;
     private Rigidbody rb;
     private Vector3 moveDir;
     private Vector3 rayOriginPos;
@@ -34,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
 
             moveDir = Quaternion.Euler(0f, Camera.main.transform.eulerAngles.y, 0f) * rawDir;
 
-            if (IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame())
+            if (IS_Manager.instance.inputs.Player.Jump.WasPressedThisFrame() && jumpUnlocked == true)
             {
                 isJumping = true;
             }

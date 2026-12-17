@@ -9,6 +9,7 @@ public class IS_Manager : SingletonClass<IS_Manager>
     {
         inputs = new InputSystem_Actions();
         inputs.Enable();
+        inputs.Player.Disable();
 
         LockCursorToWindow();
     }

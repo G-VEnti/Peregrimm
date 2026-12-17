@@ -32,10 +32,14 @@ public class PauseMenuBtns : MonoBehaviour
     public void OnClickExit()
     {
         SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 1f;
+        IS_Manager.instance.inputs.Player.Disable();
+        IS_Manager.instance.inputs.UI.Enable();
     }
 
     public void OpenPauseMenu()
     {
+        Time.timeScale = 0f;
         IS_Manager.instance.inputs.Player.Disable();
         IS_Manager.instance.inputs.UI.Enable();
 
@@ -44,6 +48,8 @@ public class PauseMenuBtns : MonoBehaviour
 
     public void ClosePauseMenu()
     {
+        Time.timeScale = 1f;
+
         IS_Manager.instance.inputs.Player.Enable();
         IS_Manager.instance.inputs.UI.Disable();
 

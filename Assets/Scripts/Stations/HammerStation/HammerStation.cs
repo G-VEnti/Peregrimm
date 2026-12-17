@@ -8,6 +8,7 @@ public class HammerStation : Interactable
     private bool canHammer;
     private bool isCompleted;
     private PlayerMaterials pMaterials;
+    private PlayerMovement pMovement;
 
     void Start()
     {
@@ -23,10 +24,24 @@ public class HammerStation : Interactable
         {
             Debug.Log("HammerStation activated");
 
-            pMaterials.ironAmount--;
+            pMaterials.ironAmount -= 10;
+            pMaterials.copperAmount -= 10;
             IS_Manager.instance.inputs.Player.Disable();
+            IS_Manager.instance.inputs.UI.Enable();
             canvas_HammerAction.SetActive(true);
         }
+
+        if (IS_Manager.instance.inputs.UI.Cancel.WasPressedThisFrame() && canvas_HammerAction.activeInHierarchy) EarlyFinish();
+    }
+
+    public void EarlyFinish()
+    {
+        IS_Manager.instance.inputs.Player.Enable();
+        IS_Manager.instance.inputs.UI.Disable();
+        canvas_HammerAction.SetActive(false);
+
+        pMaterials.ironAmount += 10;
+        pMaterials.copperAmount += 10;
     }
 
     private void FinishedHammerAction()
@@ -35,6 +50,9 @@ public class HammerStation : Interactable
         isCompleted = true;
 
         IS_Manager.instance.inputs.Player.Enable();
+        IS_Manager.instance.inputs.UI.Disable();
+
+        pMovement.jumpUnlocked = true;
     }
 
     protected override void OnTriggerEnter(Collider other)
@@ -43,8 +61,12 @@ public class HammerStation : Interactable
 
         if (other != null && other.CompareTag("Player"))
         {
-            if (pMaterials == null) pMaterials = other.GetComponent<PlayerMaterials>();
-            if (pMaterials.ironAmount >= 1) canHammer = true;
+            if (pMaterials == null)
+            {
+                pMaterials = other.GetComponent<PlayerMaterials>();
+                pMovement = other.GetComponent<PlayerMovement>();                
+            } 
+            if (pMaterials.ironAmount >= 10 && pMaterials.copperAmount >= 10) canHammer = true;
         }
     }
 }
