@@ -5,16 +5,16 @@ using UnityEngine.UI;
 
 public class ManualManager : SingletonClass<ManualManager>
 {
-    public GameObject canvas;
+    public GameObject canvas_Manual;
     private int currentPage = 0;
     public List<GameObject> pages;
-    public Image page4Blocker;
-    public Image page5Blocker;
+    public GameObject page4Blocker;
+    public GameObject page5Blocker;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        DontDestroyOnLoad(canvas);
-        canvas.SetActive(false);
+        DontDestroyOnLoad(canvas_Manual);
+        canvas_Manual.SetActive(false);
     }
 
     // Update is called once per frame
@@ -36,14 +36,14 @@ public class ManualManager : SingletonClass<ManualManager>
         switch (SceneManager.GetActiveScene().name)
         {
             case "MainMenu":
-                canvas.SetActive(false);
+                canvas_Manual.SetActive(false);
                 break;
 
             case "MainScene":
                 IS_Manager.instance.inputs.Player.Enable();
                 IS_Manager.instance.inputs.UI.Disable();
 
-                canvas.SetActive(false);
+                canvas_Manual.SetActive(false);
                 break;
 
             default:
@@ -77,7 +77,7 @@ public class ManualManager : SingletonClass<ManualManager>
         IS_Manager.instance.inputs.Player.Disable();
         IS_Manager.instance.inputs.UI.Enable();
 
-        canvas.SetActive(true);
+        canvas_Manual.SetActive(true);
 
         ShowPage();
     }
@@ -86,5 +86,21 @@ public class ManualManager : SingletonClass<ManualManager>
     {
         foreach (var item in pages) item.SetActive(false);
         pages[currentPage].SetActive(true);
+    }
+
+
+    void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainScene") OpenManual();
     }
 }

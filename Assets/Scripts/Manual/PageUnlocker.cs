@@ -19,8 +19,8 @@ public class PageUnlocker : MonoBehaviour
     {
         if (other != null && other.CompareTag("Player"))
         {
-            if (pageIndex == 0) ManualManager.instance.page4Blocker.enabled = false;
-            if (pageIndex == 1) ManualManager.instance.page5Blocker.enabled = false;
+            if (pageIndex == 0) ManualManager.instance.page4Blocker.SetActive(false);
+            if (pageIndex == 1) ManualManager.instance.page5Blocker.SetActive(false);
             Destroy(gameObject);
         }
     }
