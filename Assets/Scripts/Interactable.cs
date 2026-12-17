@@ -6,12 +6,12 @@ public class Interactable : MonoBehaviour
     public GameObject keySignCanvas;
     public bool playerNearby = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         keySignCanvas.SetActive(false);
     }
 
-    void OnTriggerEnter(Collider other)
+    protected virtual void OnTriggerEnter(Collider other)
     {
         if (other != null && other.CompareTag("Player"))
         {
